@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 or n = 1, ambient matrix multiplication is commutative, so the noncommutativity condition excludes those cases.",
+      "clause": "finite-matrix-domain",
+      "conclusion": "The universal statement demands the indicated anticommuting pair only from subspaces satisfying all three antecedents.",
+      "definitions": "Submodule ℂ gives additive and complex scalar closure in Matrix (Fin n) (Fin n) ℂ. Finite-dimensional subspaces are norm closed.",
+      "dependencies": "Mathlib supplies the complex matrix and submodule types used by the frozen definition. The proof specializes the outer size binder to 16.",
+      "hypotheses": "Multiplicative closure, noncommutativity and the reversed representation are imposed as separate implications on the chosen subspace.",
+      "nonvacuity": "The fixed construction uses the range of a complex-linear map into M₁₆(ℂ), giving a submodule in the target’s domain.",
+      "quantifiers": "The target universally binds each natural n and each complex submodule A of Mₙ(ℂ) before applying any of the algebraic assumptions.",
+      "scope_and_credit": "Blecher poses the operator-algebra question in Example 5.5. The frozen proposition gives its finite complex matrix formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero product is allowed by closure because the submodule contains zero. Membership of the ambient identity is optional.",
+      "clause": "algebra-closure",
+      "conclusion": "The membership x * y ∈ A makes reversed multiplication internal to the same subspace and supports its representation.",
+      "definitions": "The ambient matrix multiplication restricts to A by this hypothesis, completing the algebra structure on the complex subspace.",
+      "dependencies": "The fixed Lean result obtains closure of the range from the identity given by representation_mul and passes that hypothesis to the specialized claim.",
+      "hypotheses": "The closure premise is separate from noncommutativity and the opposite representation. The source and target allow a nonunital algebra.",
+      "nonvacuity": "In the fixed example the product of two image elements is the image of a coordinate pair with first coordinate zero and second coordinate an outer product.",
+      "quantifiers": "For every x in A and every y in A, their matrix product must again belong to A.",
+      "scope_and_credit": "Example 5.5 treats a multiplicatively closed span. The Lean target expresses closure for an arbitrary complex matrix subspace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every commutative subspace closed under multiplication fails the antecedent. Any pair with a zero member has equal ordered products.",
+      "clause": "noncommutativity",
+      "conclusion": "A witness to the premise establishes different ordered products. The final existential claim separately asks for a nonzero anticommuting product.",
+      "definitions": "The inequality x * y ≠ y * x states noncommutativity for the restricted matrix multiplication on A.",
+      "dependencies": "The argument in faithfulCounterexampleSucc proves the noncommutativity clause that result uses at row length two.",
+      "hypotheses": "This is an existential premise on A. It places no anticommutation equation on the witnesses to noncommutativity.",
+      "nonvacuity": "The fixed proof uses two distinct standard basis rows whose outer products differ, and injectivity transfers the inequality to their matrix images.",
+      "quantifiers": "The premise asks for some x in A and some y in A with unequal products in the two orders.",
+      "scope_and_credit": "The manuscript captures the noncommutative setting of Blecher’s example. TrureTuring supplies the pair for its own matrix construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition 0 < m is equivalent to m ≥ 1 for natural sizes. A linear map defined on A extends to the ambient space by choosing a complementary subspace.",
+      "clause": "finite-representation",
+      "conclusion": "The representation hypothesis is witnessed by one finite codomain and one map satisfying both the reversed product law and the amplified norm law.",
+      "definitions": "The linear arrow →ₗ[ℂ] requires complex linearity on the ambient space. Its restriction to A is the map that represents the opposite product.",
+      "dependencies": "The adapter takes the linear map underlying Matrix.transposeLinearEquiv, with both matrix sizes indexed by Fin 16.",
+      "hypotheses": "The product law ranges over pairs in A and the norm law over block matrices with entries in A, so the extension outside A carries only a linearity requirement.",
+      "nonvacuity": "For the fixed size-16 counterexample, transpose itself is a complex-linear map on the ambient matrices and supplies m = 16.",
+      "quantifiers": "For the chosen n and A there exist a positive natural size m and a complex-linear map ρ from Mₙ(ℂ) to Mₘ(ℂ).",
+      "scope_and_credit": "Finite matrix realizability is part of the manuscript’s stated restriction of Blecher’s operator-algebra setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a zero member, linearity and matrix multiplication give equality on both sides. The identity has no unitality premise.",
+      "clause": "reversed-product",
+      "conclusion": "The identity makes the restriction of ρ a homomorphism from A with reversed multiplication into Mₘ(ℂ).",
+      "definitions": "The product of x and y in the opposite algebra is y * x. The equation sends this product to ρ x * ρ y in the ordinary matrix algebra.",
+      "dependencies": "Matrix.transpose_mul y x supplies the identity in precisely the source and codomain order required by the frozen target.",
+      "hypotheses": "Closure gives y * x ∈ A, and the equation is imposed on that reversed product together with the matrix-level norm condition.",
+      "nonvacuity": "Taking ρ to be transpose gives (yx)ᵀ = xᵀyᵀ for every pair, including the noncommuting basis-row images.",
+      "quantifiers": "For the chosen representation ρ, the product equation holds for every x and y in A.",
+      "scope_and_credit": "The direction is the opposite multiplication in Blecher’s definition of reversibility. The particular transpose witness comes from the fixed construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At level zero both flattened block matrices are empty and have norm zero. At level one the norm equality already gives injectivity on A.",
+      "clause": "complete-isometry",
+      "conclusion": "Equality of the two flattened norms at every size gives complete isometry of the map on the matrix-normed space A.",
+      "definitions": "Matrix.comp flattens the block matrix using product indices. Matrix.Norms.L2Operator gives the Euclidean operator norm, with ρ applied to each block.",
+      "dependencies": "The upstream amplified_norm lemma supplies exactly the entrywise transpose equality used in claim and passed through Solution.lean.",
+      "hypotheses": "The block membership condition ranges over all row and column indices. The same ρ from the product clause is used at every matrix level.",
+      "nonvacuity": "In the fixed counterexample, a block diagonal unitary at each k recovers X from its entrywise transpose by unitary multiplication on both sides.",
+      "quantifiers": "For every natural k and every k-by-k matrix X of n-by-n blocks, norm equality is required whenever every block X i j belongs to A.",
+      "scope_and_credit": "The requirement to preserve all matrix norms comes from Blecher’s reversibility definition. The unitary proof of amplified transpose isometry is TrureTuring’s.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs involving zero and pairs with zero product may satisfy the anticommutation equation. The nonzero conjunct excludes them from the claimed witnesses.",
+      "clause": "source-question",
+      "conclusion": "The Lean proposition states necessity. A qualifying A with xy = −yx implying xy = 0 for all pairs gives its negation and answers the source question.",
+      "definitions": "The conjunction x * y = −(y * x) and x * y ≠ 0 spells out the kind of anticommuting pair discussed immediately before Blecher’s question.",
+      "dependencies": "The fixed declaration D5.S3.HilbertOperators.BlecherNoAnticommutingPair.result refutes claim. Solution.lean specializes the frozen proposition to supply claim and hence derives a contradiction.",
+      "hypotheses": "An example answering the source must itself satisfy closure, noncommutativity and reversibility. The fixed construction supplies all three in the finite formulation.",
+      "nonvacuity": "The size-16 algebra has unequal ordered products, and the outer-product argument shows that every pair in it satisfying the anticommutation equation has zero product.",
+      "quantifiers": "For every n and every A satisfying the premises, the target asserts that there exist x and y in A satisfying both final conjuncts.",
+      "scope_and_credit": "Blecher poses the existence question in arXiv:2509.17673v2, §5, Example 5.5, p. 14. TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22 supplies the counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ffeab8ae92c87bfcea7e4f9d8fd359cf57b22ca7aed8794b4c15b167f509241",
+  "repository": "lean4human/L4H-20261209-080743-F89D-BlecherReversibleAlgebraAnticommutingProduct",
+  "reviewer_operation": "site-review-e-BlU5Ly85R56Ow_5K2TB1k5SL34cyVogZkd3CGrCeA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Example 5.5 first gives a reversible algebra with a pair satisfying xy = −yx and xy ≠ 0, then asks for an algebra without any such pair. Its formulas give xy = vu − uv for x = u + v and y = u − v, which is nonzero at s = iI. The frozen README states the universal necessity formulation and its finite matrix scope. The target covers complex linear subspaces in arbitrary finite size, multiplicative closure, a noncommuting pair, a positive finite codomain for the opposite product, preservation of the norm at every amplification, and the existence of an anticommuting pair with nonzero product. A counterexample to that universal claim answers the paper’s existence question. The fixed TrureTuring theorem result proves the negation of its size-16 claim. Its construction supplies closure, noncommutativity, amplified transpose isometry and zero product for every anticommuting pair. Solution.lean applies the frozen universal proposition at n = m = 16, using the complex-linear transpose and Matrix.transpose_mul to instantiate the opposite multiplication. The original Example 5.2 unitary uniqueness problem and the neighboring symmetry questions concern separate propositions.",
+  "source_digest": "09d4f7f871b36924f0b10680c4844d209b1af1c7a6dddce48539780e466c374d",
+  "target_id": "proposition"
+}

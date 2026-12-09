@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Lean target uses a complex linear subspace $A\\subseteq M_n(\\mathbb C)$ closed under multiplication.",
+      "id": "finite-matrix-domain",
+      "lean_fragment": "∀ n : ℕ, ∀ A : Submodule ℂ (Matrix (Fin n) (Fin n) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "closed under multiplication.",
+      "id": "algebra-closure",
+      "lean_fragment": "(∀ x ∈ A, ∀ y ∈ A, x * y ∈ A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Noncommutativity means that some $x,y\\in A$ satisfy $xy\\ne yx$.",
+      "id": "noncommutativity",
+      "lean_fragment": "(∃ x ∈ A, ∃ y ∈ A, x * y ≠ y * x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a complex linear map $\\rho$ into some $M_m(\\mathbb C)$, $m\\ge1$",
+      "id": "finite-representation",
+      "lean_fragment": "∃ m : ℕ, 0 < m ∧\n    ∃ ρ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho(yx)=\\rho(x)\\rho(y)$ on $A$",
+      "id": "reversed-product",
+      "lean_fragment": "∀ x ∈ A, ∀ y ∈ A, ρ (y * x) = ρ x * ρ y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\|[\\rho(X_{ij})]\\|_{\\mathrm{op}}=\\|[X_{ij}]\\|_{\\mathrm{op}}$ for every matrix $X$ over $A$, where the norms are the Euclidean operator norms of the block matrices.",
+      "id": "complete-isometry",
+      "lean_fragment": "∀ k (X : Matrix (Fin k) (Fin k) (Matrix (Fin n) (Fin n) ℂ)),\n        (∀ i j, X i j ∈ A) →\n        ‖Matrix.comp _ _ _ _ ℂ (fun i j => ρ (X i j))‖ = ‖Matrix.comp _ _ _ _ ℂ X‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every noncommutative reversible operator algebra $A$ contain $x,y\\in A$ such that $xy=-yx$ and $xy\\ne0$? In Example 5.5, Blecher asks for an example where every anticommuting pair has zero product.",
+      "id": "source-question",
+      "lean_fragment": "blecherHasReversedMatrixRepresentation A →\n    ∃ x ∈ A, ∃ y ∈ A, x * y = -(y * x) ∧ x * y ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cfcb29eb0d4130b6a586fa94f49441ac3a6e2edc",
+  "reading": {
+    "en": {
+      "contribution": "The target states the corresponding universal necessity claim for complex matrix subalgebras with a finite completely isometric representation of the reversed multiplication. The fixed TrureTuring construction supplies a counterexample in M₁₆(ℂ), with transpose giving the reversed representation.",
+      "credit": "David P. Blecher posed the question in Commutativity of operator algebras, arXiv:2509.17673v2, §5, Example 5.5. The counterexample is due to the TrureTuring development BlecherNoAnticommutingPair at revision 837f9c718ae0607cf45876459311ba4677717d22. The topic proof specializes the frozen proposition at n = 16 and applies that result.",
+      "motivation": "For the choice s = iI in Example 5.5, Blecher’s reversible algebra has a nonzero anticommuting product. Blecher asks whether a noncommutative reversible algebra can have no such product.",
+      "statement": "Must every noncommutative reversible operator algebra $A$ contain $x,y\\in A$ such that $xy=-yx$ and $xy\\ne0$? In Example 5.5, Blecher asks for an example where every anticommuting pair has zero product. The Lean target expresses the universal assertion for complex matrix algebras whose reversed product has a completely isometric representation in finite matrices.",
+      "title": "Blecher’s Example 5.5 question on nonzero anticommuting products in reversible operator algebras"
+    },
+    "zh": {
+      "contribution": "冻结目标将相应的全称必要性断言表述为复矩阵子代数上的命题，要求反向乘法具有有限阶完全等距表示。固定的 TrureTuring 构造在 M₁₆(ℂ) 中给出反例，以转置实现反向乘法。",
+      "credit": "David P. Blecher 在《Commutativity of operator algebras》arXiv:2509.17673v2 第 5 节例 5.5 提出原问题。反例来自 TrureTuring 在提交 837f9c718ae0607cf45876459311ba4677717d22 固定的 BlecherNoAnticommutingPair。题仓解答将冻结命题专门化到 16 阶并应用该结果。",
+      "motivation": "Blecher 例 5.5 的可逆代数在取 s = iI 时有非零反交换乘积。原文询问能否构造一个完全没有这种乘积的非交换可逆代数。",
+      "statement": "每个非交换的可逆算子代数 $A$ 都含有满足 $xy=-yx$ 且 $xy\\ne0$ 的 $x,y\\in A$ 吗？Blecher 在例 5.5 中问能否构造一个算子代数，使每对反交换元素的乘积均为零。Lean 目标将全称断言表述在复矩阵代数上，其中反向乘法在有限阶矩阵中有完全等距表示。",
+      "title": "Blecher 例 5.5 的问题：可逆算子代数中的非零反交换乘积"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080743-F89D-BlecherReversibleAlgebraAnticommutingProduct",
+  "review_scope": {
+    "boundary_cases": "At n = 0 or n = 1, the noncommutativity antecedent is false because the ambient matrices commute. The witness dimension m is positive. The level k = 0 consists of empty block matrices and makes the norm equality automatic. Level k = 1 already forces injectivity on A. The target allows algebras without a unit.",
+    "correspondence": {
+      "conclusion": "There exist x and y in A with xy = −yx and xy ≠ 0. Its failure on one algebra satisfying the hypotheses gives the example Blecher asks for.",
+      "correspondence": "The manuscript and Lean express the universal necessity direction with the same hypotheses and conclusion. TrureTuring’s fixed result refutes the specialization at n = 16 and ρ equal to transpose. The counterexample answers the paper’s existence question because it is a concrete reversible operator algebra.",
+      "definitions": "A reversible operator algebra admits a completely isometric representation of its opposite multiplication. The finite model represents a complex linear subspace by Submodule, multiplication by square matrix multiplication, and the norm at each amplification by the Euclidean operator norm after Matrix.comp.",
+      "hypotheses": "For each n and complex submodule A of Mₙ(ℂ), the proposition assumes closure under multiplication, a pair of elements of A whose products differ in the two orders, and a complex-linear map into some Mₘ(ℂ) with m ≥ 1 that represents reversed multiplication and preserves every amplified norm on A. Unitality is optional.",
+      "reviewer": "site-review-e-BlU5Ly85R56Ow_5K2TB1k5SL34cyVogZkd3CGrCeA",
+      "scope": "The frozen proposition concerns finite complex matrix algebras admitting a finite matrix realization of the opposite product. The checked claim is the anticommuting-product question in Example 5.5. Example 5.2 concerns unitary uniqueness, and the final sentence of Example 5.5 concerns symmetry of Blecher’s original family.",
+      "source_statement": "In §5, Example 5.5 of arXiv:2509.17673v2, Blecher asks, “It would be interesting to find an example with no such anticommuting pair.” The preceding description uses a pair with xy = −yx and xy ≠ 0."
+    },
+    "dependencies": "Blecher’s arXiv:2509.17673v2 defines reversibility in §1 and records symmetry implying reversibility in Corollary 3.2. The frozen target uses Mathlib.Analysis.CStarAlgebra.Matrix and the Matrix.Norms.L2Operator scope. The proof adapter imports Target and D5.S3.HilbertOperators.BlecherNoAnticommutingPair at 837f9c718ae0607cf45876459311ba4677717d22 and uses Matrix.transpose_mul. Topic-repository CI owns proof compilation and acceptance.",
+    "domains": "The source setting is operator algebras. The target quantifies natural sizes n, complex matrix submodules A, positive codomain sizes m, and every square block matrix of size k over A. The representation is linear on the ambient matrix space, with its product and norm laws imposed on A and its amplifications. Any complex-linear representation on A into Mₘ(ℂ) extends to the ambient matrix space via a linear projection onto A.",
+    "nonvacuity": "The fixed TrureTuring result constructs a multiplicatively closed complex submodule of M₁₆(ℂ) with a noncommuting pair and with transpose preserving the norm at every matrix level. Transpose provides a representation of the opposite multiplication with m = 16, so all hypotheses hold together.",
+    "preparer": "site-publication-cfcb29eb0d4130b6a586fa94f49441ac3a6e2edc",
+    "reviewer": "site-review-e-BlU5Ly85R56Ow_5K2TB1k5SL34cyVogZkd3CGrCeA",
+    "source_sha256": "09d4f7f871b36924f0b10680c4844d209b1af1c7a6dddce48539780e466c374d",
+    "target_digest": "cce9dc98e71c290ab8b10c50b27177d184bf3ff3b6fda1628cb0357cf2b7516d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David P. Blecher"
+    ],
+    "locator": "§5, Example 5.5, p. 14, “It would be interesting to find an example with no such anticommuting pair.” Reversibility and symmetry are defined in §§1–2, pp. 1–2 and 5. Corollary 3.2, p. 8, gives symmetry ⇒ reversibility.",
+    "path": "README.md",
+    "prior_credit": "Blecher poses the existence question after giving a reversible algebra that has a nonzero anticommuting product. TrureTuring constructs a noncommutative complex subalgebra of M₁₆(ℂ) in which every anticommuting pair has zero product. Its theorem establishes complete isometry of transpose on the subalgebra, so transpose gives the completely isometric representation of the reversed product.",
+    "revision": "cfcb29eb0d4130b6a586fa94f49441ac3a6e2edc",
+    "sha256": "09d4f7f871b36924f0b10680c4844d209b1af1c7a6dddce48539780e466c374d"
+  },
+  "source_digest": "09d4f7f871b36924f0b10680c4844d209b1af1c7a6dddce48539780e466c374d",
+  "sources": {
+    "README.md": {
+      "sha256": "09d4f7f871b36924f0b10680c4844d209b1af1c7a6dddce48539780e466c374d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.Matrix\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- The opposite multiplication has a completely isometric finite matrix representation. -/\ndef blecherHasReversedMatrixRepresentation {n : ℕ}\n    (A : Submodule ℂ (Matrix (Fin n) (Fin n) ℂ)) : Prop :=\n  ∃ m : ℕ, 0 < m ∧\n    ∃ ρ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin m) (Fin m) ℂ,\n      (∀ x ∈ A, ∀ y ∈ A, ρ (y * x) = ρ x * ρ y) ∧\n      ∀ k (X : Matrix (Fin k) (Fin k) (Matrix (Fin n) (Fin n) ℂ)),\n        (∀ i j, X i j ∈ A) →\n        ‖Matrix.comp _ _ _ _ ℂ (fun i j => ρ (X i j))‖ = ‖Matrix.comp _ _ _ _ ℂ X‖\n\n/-- The proposed necessity of a nonzero anticommuting product in Blecher's Example 5.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ A : Submodule ℂ (Matrix (Fin n) (Fin n) ℂ),\n    (∀ x ∈ A, ∀ y ∈ A, x * y ∈ A) →\n    (∃ x ∈ A, ∃ y ∈ A, x * y ≠ y * x) →\n    blecherHasReversedMatrixRepresentation A →\n    ∃ x ∈ A, ∃ y ∈ A, x * y = -(y * x) ∧ x * y ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "cce9dc98e71c290ab8b10c50b27177d184bf3ff3b6fda1628cb0357cf2b7516d"
+  },
+  "target_id": "proposition"
+}
