@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-080743-F89D-BlecherReversibleAlgebraAnticommutingProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Must every noncommutative reversible operator algebra $A$ contain $x,y\\in A$ such that $xy=-yx$ and $xy\\ne0$? In Example 5.5, Blecher asks for an example where every anticommuting pair has zero product. The Lean target expresses the universal assertion for complex matrix algebras whose reversed product has a completely isometric representation in finite matrices.",
+          "title": "Blecher’s Example 5.5 question on nonzero anticommuting products in reversible operator algebras",
+          "value": "The question tests whether a nonzero anticommuting product is forced by noncommutativity and reversibility, even among finite matrix algebras with entrywise transpose preserving the operator norm at every matrix level."
+        },
+        "zh": {
+          "statement": "每个非交换的可逆算子代数 $A$ 都含有满足 $xy=-yx$ 且 $xy\\ne0$ 的 $x,y\\in A$ 吗？Blecher 在例 5.5 中问能否构造一个算子代数，使每对反交换元素的乘积均为零。Lean 目标将全称断言表述在复矩阵代数上，其中反向乘法在有限阶矩阵中有完全等距表示。",
+          "title": "Blecher 例 5.5 的问题：可逆算子代数中的非零反交换乘积",
+          "value": "本题考察非交换性和可逆性是否必然产生非零的反交换乘积。对块矩阵的各块分别作转置且在每一阶都保持算子范数的有限阶矩阵代数，已经足以检验该断言。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David P. Blecher"
+        ],
+        "locator": "§5, Example 5.5, p. 14, “It would be interesting to find an example with no such anticommuting pair.” Reversibility and symmetry are defined in §§1–2, pp. 1–2 and 5. Corollary 3.2, p. 8, gives symmetry ⇒ reversibility.",
+        "path": "README.md",
+        "prior_credit": "Blecher poses the existence question after giving a reversible algebra that has a nonzero anticommuting product. TrureTuring constructs a noncommutative complex subalgebra of M₁₆(ℂ) in which every anticommuting pair has zero product. Its theorem establishes complete isometry of transpose on the subalgebra, so transpose gives the completely isometric representation of the reversed product.",
+        "revision": "cfcb29eb0d4130b6a586fa94f49441ac3a6e2edc",
+        "sha256": "09d4f7f871b36924f0b10680c4844d209b1af1c7a6dddce48539780e466c374d"
+      },
+      "state": "preparing",
+      "target_digest": "cce9dc98e71c290ab8b10c50b27177d184bf3ff3b6fda1628cb0357cf2b7516d"
+    }
+  }
 }
