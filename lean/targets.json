@@ -24,6 +24,30 @@
           "value": "本题考察非交换性和可逆性是否必然产生非零的反交换乘积。对块矩阵的各块分别作转置且在每一阶都保持算子范数的有限阶矩阵代数，已经足以检验该断言。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 or n = 1, the noncommutativity antecedent is false because the ambient matrices commute. The witness dimension m is positive. The level k = 0 consists of empty block matrices and makes the norm equality automatic. Level k = 1 already forces injectivity on A. The target allows algebras without a unit.",
+        "correspondence": {
+          "conclusion": "There exist x and y in A with xy = −yx and xy ≠ 0. Its failure on one algebra satisfying the hypotheses gives the example Blecher asks for.",
+          "correspondence": "The manuscript and Lean express the universal necessity direction with the same hypotheses and conclusion. TrureTuring’s fixed result refutes the specialization at n = 16 and ρ equal to transpose. The counterexample answers the paper’s existence question because it is a concrete reversible operator algebra.",
+          "definitions": "A reversible operator algebra admits a completely isometric representation of its opposite multiplication. The finite model represents a complex linear subspace by Submodule, multiplication by square matrix multiplication, and the norm at each amplification by the Euclidean operator norm after Matrix.comp.",
+          "hypotheses": "For each n and complex submodule A of Mₙ(ℂ), the proposition assumes closure under multiplication, a pair of elements of A whose products differ in the two orders, and a complex-linear map into some Mₘ(ℂ) with m ≥ 1 that represents reversed multiplication and preserves every amplified norm on A. Unitality is optional.",
+          "reviewer": "site-review-e-BlU5Ly85R56Ow_5K2TB1k5SL34cyVogZkd3CGrCeA",
+          "scope": "The frozen proposition concerns finite complex matrix algebras admitting a finite matrix realization of the opposite product. The checked claim is the anticommuting-product question in Example 5.5. Example 5.2 concerns unitary uniqueness, and the final sentence of Example 5.5 concerns symmetry of Blecher’s original family.",
+          "source_statement": "In §5, Example 5.5 of arXiv:2509.17673v2, Blecher asks, “It would be interesting to find an example with no such anticommuting pair.” The preceding description uses a pair with xy = −yx and xy ≠ 0."
+        },
+        "dependencies": "Blecher’s arXiv:2509.17673v2 defines reversibility in §1 and records symmetry implying reversibility in Corollary 3.2. The frozen target uses Mathlib.Analysis.CStarAlgebra.Matrix and the Matrix.Norms.L2Operator scope. The proof adapter imports Target and D5.S3.HilbertOperators.BlecherNoAnticommutingPair at 837f9c718ae0607cf45876459311ba4677717d22 and uses Matrix.transpose_mul. Topic-repository CI owns proof compilation and acceptance.",
+        "domains": "The source setting is operator algebras. The target quantifies natural sizes n, complex matrix submodules A, positive codomain sizes m, and every square block matrix of size k over A. The representation is linear on the ambient matrix space, with its product and norm laws imposed on A and its amplifications. Any complex-linear representation on A into Mₘ(ℂ) extends to the ambient matrix space via a linear projection onto A.",
+        "evidence": {
+          "audit_sha256": "1256c5ef3e847dc46303f28a00092a1ae3998d63de7fc5352ee6c6688efdd58e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ffeab8ae92c87bfcea7e4f9d8fd359cf57b22ca7aed8794b4c15b167f509241"
+        },
+        "nonvacuity": "The fixed TrureTuring result constructs a multiplicatively closed complex submodule of M₁₆(ℂ) with a noncommuting pair and with transpose preserving the norm at every matrix level. Transpose provides a representation of the opposite multiplication with m = 16, so all hypotheses hold together.",
+        "preparer": "site-publication-cfcb29eb0d4130b6a586fa94f49441ac3a6e2edc",
+        "reviewer": "site-review-e-BlU5Ly85R56Ow_5K2TB1k5SL34cyVogZkd3CGrCeA",
+        "source_sha256": "09d4f7f871b36924f0b10680c4844d209b1af1c7a6dddce48539780e466c374d",
+        "target_digest": "cce9dc98e71c290ab8b10c50b27177d184bf3ff3b6fda1628cb0357cf2b7516d"
+      },
       "source": {
         "authors": [
           "David P. Blecher"
@@ -34,7 +58,7 @@
         "revision": "cfcb29eb0d4130b6a586fa94f49441ac3a6e2edc",
         "sha256": "09d4f7f871b36924f0b10680c4844d209b1af1c7a6dddce48539780e466c374d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cce9dc98e71c290ab8b10c50b27177d184bf3ff3b6fda1628cb0357cf2b7516d"
     }
   }
